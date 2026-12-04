@@ -67,7 +67,7 @@ const BODY = { col: 3, span: 5, smCol: 1, smSpan: 12 } as const
       <Row mt={2}>
         <Cell {...BODY}>
           <span class="hilite mr-2">curious?</span>
-          <a href="/pager/Pager.zip" download class="link">download pager for free</a>
+          <a href="/pager/Pager.dmg" download class="link">download pager for free</a>
         </Cell>
         <Cell {...BODY}>
             <span class="muted">(only macOS)</span>
@@ -80,17 +80,12 @@ const BODY = { col: 3, span: 5, smCol: 1, smSpan: 12 } as const
       </Row>
       <Row>
         <Cell {...BODY}>
-          to install, download <Kbd>Pager.zip</Kbd> from the link above, unzip it, and drag <Kbd>Pager.app</Kbd> to Applications.
+          to install, download <Kbd>Pager.dmg</Kbd> from the link above, open it, and drag <Kbd>Pager.app</Kbd> onto the Applications folder in the window that opens.
         </Cell>
       </Row>
       <Row mt={1}>
         <Cell {...BODY}>
-          while pager is in beta, macOS will complain when you open it (&ldquo;Apple could not verify&hellip;&rdquo;). close that dialog (don&rsquo;t move it to Trash).
-        </Cell>
-      </Row>
-      <Row mt={1}>
-        <Cell {...BODY}>
-          open <span class="hilite">System Settings &rarr; Privacy &amp; Security</span>, scroll down, and click <span class="hilite">Open Anyway</span> next to &ldquo;Pager.app was blocked&hellip;&rdquo;.
+          then open pager from Applications. it&rsquo;s signed and notarized by Apple, so it opens without a warning.
         </Cell>
       </Row>
       <Row mt={1} mb={4}>
