@@ -5,18 +5,16 @@ import Main from "@/layouts/main.astro"
 import { Row, Cell, SiteHeader } from "@/components"
 
 const trackList = [
-  "periodic signals",
-  "three days",
-  "make me see",
-  "bleached",
-  "clay",
-  "no pasa nada",
-  "they won't hurt",
-  "pomegranate",
-  "lullaby for angels",
-  "fallen angels",
-  "not your heart to break",
-  "a thousand planes in the sky",
+"periodic signals",
+"make me see",
+"bleached",
+"no pasa nada",
+"they won't hurt",
+"pomegranate",
+"lullaby for an angel",
+"fallen angels",
+"three days",
+"a thousand planes in the sky",
   "little star",
   "everything flows",
   "hold me close for one more time",
@@ -60,24 +58,41 @@ const lyrics = await Promise.all(
       <div class="ledger">
         <SiteHeader mb={2} />
 
-        <!-- title + listen (left) -->
-        <Row mb={1}>
-          <Cell col={1} span={4} smCol={1} smSpan={12} class="cell-title">
-            pomegranate
-          </Cell>
+        <Row>
+          <Cell col={1} span={12} class="cell-title">pomegranate</Cell>
+        </Row>
 
-          <Cell col={1} span={4} smCol={1} smSpan={12}>
+        <Row>
+          <Cell col={1} span={12}>
+            <div class="player">
+              <iframe
+                src="https://bandcamp.com/EmbeddedPlayer/album=651470826/size=large/bgcol=ffffff/linkcol=de270f/tracklist=false/artwork=small/transparent=true/"
+                title="pomegranate by Deacon July"
+                seamless></iframe>
+            </div>
+          </Cell>
+        </Row>
+
+        <Row mb={1}>
+          <Cell col={1} span={12}>
             <a
-              href="https://untitled.stream/library/project/DwD6kKYkicbwKpja762ae"
+              href="https://deaconjuly.bandcamp.com/album/pomegranate"
               class="link font-normal inline-block"
-              target="_blank">listen</a
-                                           >
+              target="_blank">listen on bandcamp</a
+            >
           </Cell>
         </Row>
 
         <!-- track list (left, sticky) + lyrics (right) on one row -->
         <Row mt={1}>
-          <Cell col={1} span={4} smCol={1} smSpan={12} smRow={1}>
+          <Cell
+            col={1}
+            span={4}
+            smCol={1}
+            smSpan={12}
+            smRow={1}
+            class="min-[640px]:sticky min-[640px]:top-8"
+          >
             <ul class="track-list">
               <template x-for="(track, index) in lyrics">
                 <li
@@ -92,7 +107,7 @@ const lyrics = await Promise.all(
           </Cell>
 
           <Cell col={6} span={7} smCol={1} smSpan={12} smRow={2}>
-            <div class="lyrics-pane md:sticky md:top-8 md:self-start">
+            <div class="lyrics-pane">
               <h2
                 id="lyrics-title"
                 class="cell-title block mb-[var(--band)]"
@@ -100,7 +115,7 @@ const lyrics = await Promise.all(
               >
               </h2>
               <div
-                class="lyrics-body whitespace-pre-wrap break-words md:overflow-y-auto"
+                class="lyrics-body whitespace-pre-wrap break-words"
                 x-html="formatLyrics(activeTrack.text)"
               >
               </div>
@@ -128,6 +143,22 @@ const lyrics = await Promise.all(
 <style>
   [x-cloak] {
     display: none !important;
+  }
+
+  /* the player is 120px tall; its box is a whole number of bands so the text
+     below stays on the ledger rules. */
+  .player {
+    height: calc(var(--band) * 5);
+    @apply flex items-center;
+  }
+  .player iframe {
+    @apply block w-full border-0;
+    height: 120px;
+  }
+  @media (max-width: 639px) {
+    .player {
+      height: calc(var(--band) * 6);
+    }
   }
 
   /* track list rendered as ledger cells (one band each); clickable, with the
@@ -161,39 +192,21 @@ const lyrics = await Promise.all(
   }
 
   /* the ledger sheet always fills at least the viewport, so short lyrics don't
-     leave a stubby half-page of ruling. Drop the top/bottom hairline so the
-     sheet is exactly 100vh (no 2px overflow → no page scroll on desktop). */
+     leave a stubby half-page of ruling. Drop the top/bottom hairline so a
+     short song's sheet is exactly 100vh (no 2px overflow). */
   .ledger {
     min-height: 100vh;
     @apply border-y-0;
   }
 
-  /* ── desktop (≥640px): the page itself must not scroll. The lyrics pane is
-     sticky at top:2rem; the lyrics body takes the remaining viewport height and
-     scrolls INTERNALLY when a song is long, so the page never scrolls. ── */
-  @media (min-width: 640px) {
-    .lyrics-pane {
-      /* the pane's grid row starts ~8 bands down (site header + title rows), so
-         cap it to the viewport minus that so paneTop + height never exceeds the
-         screen — keeping the page itself unscrolled. */
-      max-height: calc(100vh - var(--band) * 8);
-      display: flex;
-      flex-direction: column;
-    }
-    .lyrics-pane .lyrics-body {
-      flex: 1;
-      min-height: 0; /* allow the flex child to shrink so overflow kicks in */
-      overflow-y: auto;
-    }
+  /* clicking a track scrolls the page to ~2 bands above the lyrics title
+     (scroll-margin is honoured by scrollIntoView). */
+  #lyrics-title {
+    scroll-margin-top: calc(var(--band) * 2);
   }
 
-  /* ── mobile (≤639px): lyrics scroll smoothly to ~2 bands above the title
-     (scroll-margin is honoured by scrollIntoView), and a 3-band gap separates
-     the track list from the lyrics. ── */
+  /* ── mobile (≤639px): a 3-band gap separates the track list from the lyrics. ── */
   @media (max-width: 639px) {
-    #lyrics-title {
-      scroll-margin-top: calc(var(--band) * 2);
-    }
     .lyrics-pane {
       margin-top: calc(var(--band) * 3);
     }
