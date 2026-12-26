@@ -3,6 +3,14 @@
     <channel>
         <title>Pager</title>
         <item>
+            <title>v0.5.3</title>
+            <pubDate>Sat, 26 Dec 2026 16:00:13 +0100</pubDate>
+            <sparkle:version>147</sparkle:version>
+            <sparkle:shortVersionString>v0.5.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://july.dev/pager/Pager.zip" length="2687323" type="application/octet-stream" sparkle:edSignature="G8JVsuNN6YS64EFBsg1CidCAbc0NULODKQwivBbUrW6klCwEQ+gu9Xs0j4DbU9HjAlapoaNN0IjxQDypNpPqDA=="/>
+        </item>
+        <item>
             <title>v0.5.2</title>
             <pubDate>Thu, 24 Dec 2026 18:14:03 +0100</pubDate>
             <sparkle:version>146</sparkle:version>
@@ -17,14 +25,6 @@
             <sparkle:shortVersionString>v0.5.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <enclosure url="https://july.dev/pager/Pager.zip" length="2665489" type="application/octet-stream" sparkle:edSignature="Ixf5HqsJkChN9mltB9g47aN7TlJP5UXFCyIPNPos8iWEnHmHX9UiCbhcbrahYAQ4iJMvQ0HdWbHFqcusfjpTDw=="/>
-        </item>
-        <item>
-            <title>v0.5.0</title>
-            <pubDate>Thu, 24 Sep 2026 16:00:58 +0200</pubDate>
-            <sparkle:version>134</sparkle:version>
-            <sparkle:shortVersionString>v0.5.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://july.dev/pager/Pager.zip" length="3909441" type="application/octet-stream" sparkle:edSignature="DVHhovaVS6KFAHf8f+6BBFsV84kJfW4svapn2QxINqsY5W16nh2dnv/0Yjh16VFYONIosWGIxtHXDz/RqdOMDw=="/>
         </item>
     </channel>
 </rss>
